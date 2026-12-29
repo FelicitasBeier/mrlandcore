@@ -92,7 +92,7 @@ calcCroparea <- function(sectoral = "kcr", physical = TRUE, fallow = FALSE,
       # and only scaled down where it exceeds LanduseInitialisation cropland
       totalCrops <- dimSums(croparea, dim = c("crop", "irrigation"))
       scaling    <- ifelse(totalCrops > landuseIniCrop,
-                            landuseIniCrop / totalCrops,
+                           landuseIniCrop / totalCrops,
                            1)
       croparea   <- croparea * scaling
 

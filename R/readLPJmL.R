@@ -15,7 +15,7 @@
 #' readSource("LPJmL", convert = FALSE)
 #' }
 
-readLPJmL <- function(subtype = "lpjml5.10.0-m4:MRI-ESM2-0:ssp245:crops:sdate") {
+readLPJmL <- function(subtype = "lpjml5.10.0-m5:MRI-ESM2-0:ssp245:crops:sdate") {
 
   # extract file names for LPJmL dataset and LPJmL grid file
   files <- list.files(path = ".", pattern = "\\.bin\\.json$", full.names = FALSE)

@@ -4,7 +4,7 @@
 \alias{readLPJmL}
 \title{readLPJmL}
 \usage{
-readLPJmL(subtype = "lpjml5.10.0-m4:MRI-ESM2-0:ssp245:crops:sdate")
+readLPJmL(subtype = "lpjml5.10.0-m5:MRI-ESM2-0:ssp245:crops:sdate")
 }
 \arguments{
 \item{subtype}{Switch between different inputs}

@@ -5,7 +5,7 @@
 \title{calcYieldsLPJmL}
 \usage{
 calcYieldsLPJmL(
-  lpjml = "lpjml5.10.0-m4",
+  lpjml = "lpjml5.10.0-m5",
   climatetype = "MRI-ESM2-0:ssp245",
   selectyears = seq(1965, 2100, by = 5),
   multicropping = FALSE

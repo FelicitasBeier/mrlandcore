@@ -49,4 +49,4 @@ Suggests:
     testthat
 Encoding: UTF-8
 Config/Needs/website: tidyverse/tidytemplate
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

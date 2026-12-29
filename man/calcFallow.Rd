@@ -15,7 +15,7 @@ MAgPIE object containing fallow land in Mha
 \description{
 Returns fallow land as calculated in calcCroparea:
              the residual between cropland of calcLanduseInitialisation
-             and physical croparea (LandInG).
+             and physical croparea.
 }
 \examples{
 \dontrun{

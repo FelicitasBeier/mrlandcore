@@ -9,7 +9,8 @@ calcMulticroppingSuitability(
   lpjml,
   climatetype,
   suitability = "endogenous",
-  sectoral = "kcr"
+  sectoral = "kcr",
+  interannual = FALSE
 )
 }
 \arguments{
@@ -26,6 +27,10 @@ historical baseline "GSWP3-W5E5:historical"}
              GAEZ data set}
 
 \item{sectoral}{"kcr" MAgPIE crops, and "lpj" LPJmL crops}
+
+\item{interannual}{FALSE: based on smoothed grass GPP (default);
+TRUE: based on grass GPP including interannual variability
+(only for suitability = "endogenous", see calcGrassGPPmonthly)}
 }
 \value{
 magpie object in cellular resolution

@@ -11,11 +11,16 @@
 #' @param minThreshold   Threshold of monthly grass GPP to be classified as
 #'                       growing period month
 #'                       Unit of the threshold is gC/m^2.
-#'                       Default: 100gC/m^2
-#'                       Note: the default value is chosen based on LPJmL version 5
-#'                             to reflect multiple cropping suitability as shown in GAEZ-4.
-#'                             An update of LPJmL5 with regards to grass management may
-#'                             require an adjustment of the threshold.
+#'                       Default: 140gC/m^2
+#'                       Note: the default value is calibrated for LPJmL version 5.10.0-m5
+#'                             to reflect the multiple cropping suitability of GAEZ v5
+#'                             (historical period 2001-2020) on current cropland.
+#'                             Monthly grass GPP of LPJmL 5.10.0-m5 is about 40% higher than
+#'                             in LPJmL 5.9.16, for which 100gC/m^2 reproduced GAEZ v4.
+#'                             Other LPJmL versions may require an adjustment of the threshold.
+#' @param interannual    FALSE: based on smoothed grass GPP (default);
+#'                       TRUE: based on grass GPP including interannual variability
+#'                       (see calcGrassGPPmonthly)
 #'
 #' @return magpie object in cellular resolution
 #' @author Felicitas Beier, Jens Heinke
@@ -30,7 +35,7 @@
 #'
 
 calcGrowingPeriodMonths <- function(selectyears, lpjml, climatetype,
-                                    minThreshold = 100) {
+                                    minThreshold = 140, interannual = FALSE) {
   ####################
   ### Definitions  ###
   ####################
@@ -43,7 +48,8 @@ calcGrowingPeriodMonths <- function(selectyears, lpjml, climatetype,
   # monthly grass GPP (in tDM/ha)
   grassGPPmonth <- setYears(calcOutput("GrassGPPmonthly",
                                        lpjml = lpjml, climatetype = climatetype,
-                                       selectyears = selectyears, aggregate = FALSE),
+                                       selectyears = selectyears, interannual = interannual,
+                                       aggregate = FALSE),
                             selectyears)
 
   ####################

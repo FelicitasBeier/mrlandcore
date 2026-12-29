@@ -30,7 +30,7 @@
 #' @export
 #'
 
-calcLPJmLHarmonize <- function(lpjmlversion = "lpjml5.10.0-m4",
+calcLPJmLHarmonize <- function(lpjmlversion = "lpjml5.10.0-m5",
                                climatetype = "MRI-ESM2-0:ssp245",
                                subtype = "pnv:soilc", subdata = NULL,
                                monthly     = FALSE) {

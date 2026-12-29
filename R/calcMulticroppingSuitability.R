@@ -14,6 +14,9 @@
 #'                       "exogenous": suitability for multiple cropping given by
 #'                                    GAEZ data set
 #' @param sectoral       "kcr" MAgPIE crops, and "lpj" LPJmL crops
+#' @param interannual    FALSE: based on smoothed grass GPP (default);
+#'                       TRUE: based on grass GPP including interannual variability
+#'                       (only for suitability = "endogenous", see calcGrassGPPmonthly)
 #'
 #' @return magpie object in cellular resolution
 #' @author Felicitas Beier, Jens Heinke
@@ -28,7 +31,8 @@
 #'
 
 calcMulticroppingSuitability <- function(selectyears, lpjml, climatetype,
-                                         suitability = "endogenous", sectoral = "kcr") {
+                                         suitability = "endogenous", sectoral = "kcr",
+                                         interannual = FALSE) {
   # mappings
   lpj2mag  <- toolGetMapping("MAgPIE_LPJmL.csv",
                              type = "sectoral",
@@ -75,7 +79,7 @@ calcMulticroppingSuitability <- function(selectyears, lpjml, climatetype,
     grper <- calcOutput("GrowingPeriodMonths",
                         selectyears = selectyears,
                         lpjml = lpjml, climatetype = climatetype,
-                        aggregate = FALSE)
+                        interannual = interannual, aggregate = FALSE)
 
     # Calculate length of growing period
     lgp <- dimSums(grper, dim = "month")

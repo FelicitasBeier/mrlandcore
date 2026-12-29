@@ -7,6 +7,10 @@
 #'               1 = single cropping, 2 = double cropping, 3 = triple cropping
 #'               2 for aggregated boolean multicropping potential with
 #'               0 = no multicropping (single cropping), 1 = multiple cropping
+#' @param datasource "GAEZv4" for GAEZ v4 (CRU TS 3.2, 2000-2010) or
+#'                   "GAEZv5:<period>:<climate>:<scenario>" for GAEZ v5,
+#'                   e.g. "GAEZv5:HP0120:AGERA5:HIST" (2001-2020) or
+#'                   "GAEZv5:FP6180:MRI-ESM2-0:SSP370" (2061-2080), see downloadGAEZv5
 #'
 #' @return magpie object in cellular resolution
 #' @author Felicitas Beier
@@ -18,13 +22,20 @@
 #'
 #' @importFrom magclass new.magpie getYears getNames
 
-calcMultipleCroppingZones <- function(layers = 2) {
+calcMultipleCroppingZones <- function(layers = 2, datasource = "GAEZv4") {
 
   # Read in source
-  mcr <- readSource("GAEZv4", subtype = "mcr_CRUTS32_Hist_0010.tif", convert = "onlycorrect")
+  if (datasource == "GAEZv4") {
+    mcr <- readSource("GAEZv4", subtype = "mcr_CRUTS32_Hist_0010.tif", convert = "onlycorrect")
+    mci <- readSource("GAEZv4", subtype = "mci_CRUTS32_Hist_0010.tif", convert = "onlycorrect")
+  } else if (startsWith(datasource, "GAEZv5:")) {
+    scen <- sub("^GAEZv5:", "", datasource)
+    mcr  <- readSource("GAEZv5", subtype = paste0("MCR:", scen), convert = FALSE)
+    mci  <- readSource("GAEZv5", subtype = paste0("MCI:", scen), convert = FALSE)
+  } else {
+    stop("datasource must be 'GAEZv4' or 'GAEZv5:<period>:<climate>:<scenario>'")
+  }
   getNames(mcr) <- "rainfed"
-
-  mci <- readSource("GAEZv4", subtype = "mci_CRUTS32_Hist_0010.tif", convert = "onlycorrect")
   getNames(mci) <- "irrigated"
 
   # bind irrigated and rainfed multiple cropping suitability together

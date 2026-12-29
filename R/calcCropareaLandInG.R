@@ -27,7 +27,6 @@
 calcCropareaLandInG <- function(sectoral = "kcr", physical = TRUE, cellular = FALSE,
                                 irrigation = FALSE, selectyears = "all",
                                 climatetype = "MRI-ESM2-0:ssp370") {
-
   # extract current default lpjml version
   cfg   <- toolLPJmLDefault(suppressNote = TRUE)
   lpjml <- cfg$defaultLPJmLVersion
@@ -153,7 +152,11 @@ calcCropareaLandInG <- function(sectoral = "kcr", physical = TRUE, cellular = FA
     # This leads to cases where areas are declared as "rainfed harvested area" resulting in
     # cropping intensities > 1 for rainfed crops where multiple cropping is not possible
     # according to the multiple cropping suitability.
-    # These areas are declared irrigated in the following correction.
+    # These areas are declared irrigated in the following correction where multiple cropping
+    # is suitable under irrigated conditions.
+    # Note: In regions with little reported irrigation (e.g. Sub-Saharan Africa), this increases
+    # irrigated area above statistics of area actually irrigated. This may reflect informal
+    # irrigation that is not recorded, but also intercropping reported as rainfed multiple cropping.
 
     ### Read in data ###
     # Crop-specific and irrigation-type specific multiple cropping suitability
@@ -196,8 +199,17 @@ calcCropareaLandInG <- function(sectoral = "kcr", physical = TRUE, cellular = FA
     harvRF <- collapseNames(harvestedAreaYearly[, , "rainfed"])
     physRF <- collapseNames(physicalAreaYearly[, , "rainfed"])
 
+    # Multiple cropped rainfed areas are moved to irrigated areas only where
+    # multiple cropping is suitable under irrigated conditions
+    toIrrigated <- rfViolation & collapseNames(mcSuit[, , "irrigated"]) == 1
     # Add multiple cropped rainfed areas to harvested irrigated areas
-    harvIR[rfViolation] <- harvIR[rfViolation] + harvRF[rfViolation] - physRF[rfViolation]
+    harvIR[toIrrigated] <- harvIR[toIrrigated] + harvRF[toIrrigated] - physRF[toIrrigated]
+    # Harvested area lost where multiple cropping is suitable neither under rainfed
+    # nor under irrigated conditions
+    lostArea <- sum(harvRF[rfViolation & !toIrrigated] - physRF[rfViolation & !toIrrigated])
+    vcat(1, paste0(format(round(lostArea * 1e6), scientific = FALSE),
+                   " ha of rainfed harvested area are lost where multiple cropping is not suitable ",
+                   "under rainfed and irrigated conditions"))
     # Reduce harvested rainfed areas where not suitable to physical rainfed:
     harvRF[rfViolation] <- physRF[rfViolation]
 
@@ -280,7 +292,7 @@ calcCropareaLandInG <- function(sectoral = "kcr", physical = TRUE, cellular = FA
 
       if (max(abs(physicalCropSum + fallow[, y, ] - physicalAreaSum)) > 5e-16) {
         stop("Sum of crops + fallow land doesn't match with total physical cropland. Max difference: ",
-	     max(abs(physicalCropSum + fallow[, y, ] - physicalAreaSum)))
+             max(abs(physicalCropSum + fallow[, y, ] - physicalAreaSum)))
       }
     }
 

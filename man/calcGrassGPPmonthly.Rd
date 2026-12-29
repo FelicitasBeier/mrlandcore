@@ -4,7 +4,7 @@
 \alias{calcGrassGPPmonthly}
 \title{calcGrassGPPmonthly}
 \usage{
-calcGrassGPPmonthly(selectyears, lpjml, climatetype)
+calcGrassGPPmonthly(selectyears, lpjml, climatetype, interannual = FALSE)
 }
 \arguments{
 \item{selectyears}{Years to be returned}
@@ -13,6 +13,11 @@ calcGrassGPPmonthly(selectyears, lpjml, climatetype)
 
 \item{climatetype}{Switch between different climate scenarios or
 historical baseline "GSWP3-W5E5:historical"}
+
+\item{interannual}{FALSE: smoothed and harmonized grass GPP (default);
+TRUE: smoothed and harmonized grass GPP plus the year-to-year
+deviations of the raw LPJmL data from their own smoothed trend
+(keeps interannual variability consistent with the harmonized trend)}
 }
 \value{
 magpie object in cellular resolution

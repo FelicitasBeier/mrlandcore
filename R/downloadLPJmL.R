@@ -8,12 +8,12 @@
 #' @author Kristine Karstens, Marcos Alves, Felicitas Beier
 #' @examples
 #' \dontrun{
-#' readSource("LPJmL", subtype = "lpjml5.10.0-m4:GSWP3-W5E5:historical:pnv:soilc", convert = FALSE)
+#' readSource("LPJmL", subtype = "lpjml5.10.0-m5:GSWP3-W5E5:historical:pnv:soilc", convert = FALSE)
 #' }
 #' @importFrom utils download.file untar
 #' @importFrom madrat toolSplitSubtype
 
-downloadLPJmL <- function(subtype = "lpjml5.10.0-m4:GSWP3-W5E5:historical:pnv:soilc") { # nolint
+downloadLPJmL <- function(subtype = "lpjml5.10.0-m5:GSWP3-W5E5:historical:pnv:soilc") { # nolint
 
   x     <- toolSplitSubtype(subtype,
                             list(version      = NULL,

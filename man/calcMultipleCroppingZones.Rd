@@ -4,7 +4,7 @@
 \alias{calcMultipleCroppingZones}
 \title{calcMultipleCroppingZones}
 \usage{
-calcMultipleCroppingZones(layers = 2)
+calcMultipleCroppingZones(layers = 2, datasource = "GAEZv4")
 }
 \arguments{
 \item{layers}{8 for original GAEZ layers,
@@ -12,6 +12,11 @@ calcMultipleCroppingZones(layers = 2)
 1 = single cropping, 2 = double cropping, 3 = triple cropping
 2 for aggregated boolean multicropping potential with
 0 = no multicropping (single cropping), 1 = multiple cropping}
+
+\item{datasource}{"GAEZv4" for GAEZ v4 (CRU TS 3.2, 2000-2010) or
+"GAEZv5:<period>:<climate>:<scenario>" for GAEZ v5,
+e.g. "GAEZv5:HP0120:AGERA5:HIST" (2001-2020) or
+"GAEZv5:FP6180:MRI-ESM2-0:SSP370" (2061-2080), see downloadGAEZv5}
 }
 \value{
 magpie object in cellular resolution

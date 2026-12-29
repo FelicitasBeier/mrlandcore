@@ -34,13 +34,12 @@
 #' }
 #' @export
 #'
-calcLPJmLTransform <- function(lpjmlversion = "lpjml5.10.0-m4",
+calcLPJmLTransform <- function(lpjmlversion = "lpjml5.10.0-m5",
                                climatetype  = "MRI-ESM2-0:ssp245",
                                subtype      = "pnv:soilc",
                                subdata      = NULL,
                                stage        = "smoothed:cut",
                                monthly      = FALSE) {
-
   ########## CONFIGURE READ START ##########
   cfg        <- toolLPJmLScenario(lpjmlversion = lpjmlversion,
                                   climatetype  = climatetype,
@@ -107,7 +106,6 @@ calcLPJmLTransform <- function(lpjmlversion = "lpjml5.10.0-m4",
   }
 
   if (hasMonth) {
-
     # If monthly values exist and user requested monthly object
     if (isTRUE(monthly)) {
       # rename month labels
