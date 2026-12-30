@@ -8,7 +8,7 @@ calcMulticroppingReliability(
   selectyears,
   lpjml,
   climatetype,
-  window = 20,
+  window = 30,
   sectoral = "kcr"
 )
 }
@@ -34,7 +34,7 @@ Share of years in which a grid cell is suitable for multiple cropping
              (see calcMulticroppingSuitability with interannual = TRUE).
              For each selected year, the share is calculated over a window of years
              ending window/2 years after the selected year
-             (e.g. window = 20: 2061-2080 for 2070).
+             (e.g. window = 30: 2056-2085 for 2070).
 }
 \examples{
 \dontrun{
