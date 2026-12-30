@@ -4,6 +4,7 @@
 #'              are aggregated with the most frequent class (modal), all other variables with
 #'              the mean. Cells without data are set to 0.
 #'              The year of the returned object is the centre of the 20-year period.
+#'              Future periods are masked with the land mask of the historical file (HP0120).
 #' @param subtype Data set as "<variable>:<period>:<climate>:<scenario>",
 #'                e.g. "MCR:FP6180:MRI-ESM2-0:SSP370" (see downloadGAEZv5)
 #' @return MAgPIE object at 0.5 degree cellular level
@@ -15,7 +16,7 @@
 #' }
 #'
 #' @importFrom magclass as.magpie getCells getNames getYears getSets
-#' @importFrom terra rast aggregate extract
+#' @importFrom terra rast aggregate extract mask
 
 readGAEZv5 <- function(subtype = "MCR:HP0120:AGERA5:HIST") {
 
@@ -31,6 +32,14 @@ readGAEZv5 <- function(subtype = "MCR:HP0120:AGERA5:HIST") {
   # class values outside 0-8 mark missing data (some files use 128 instead of the declared 255)
   if (classVar) {
     r[r > 8] <- NA
+  }
+  # Future files have values over the ocean (e.g. class 0): land mask of the historical file
+  if (startsWith(x$period, "FP")) {
+    landMask <- rast(paste("GAEZ-V5", paste0("RES01-", x$variable), "HP0120", "AGERA5", "HIST", "tif", sep = "."))
+    if (classVar) {
+      landMask[landMask > 8] <- NA
+    }
+    r <- terra::mask(r, landMask)
   }
 
   # aggregate from 5 arcmin to 0.5 degree

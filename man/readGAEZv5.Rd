@@ -19,6 +19,7 @@ Read GAEZ version 5 data (20-year averages) and aggregate it
              are aggregated with the most frequent class (modal), all other variables with
              the mean. Cells without data are set to 0.
              The year of the returned object is the centre of the 20-year period.
+             Future periods are masked with the land mask of the historical file (HP0120).
 }
 \examples{
 \dontrun{

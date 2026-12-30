@@ -15,7 +15,9 @@ period: HP8100 (1981-2000), HP0120 (2001-2020), FP2140 (2021-2040),
 FP4160 (2041-2060), FP6180 (2061-2080), FP8100 (2081-2100);
 climate: AGERA5 (historical periods) or GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR,
 MRI-ESM2-0, UKESM1-0-LL (future periods);
-scenario: HIST (historical periods) or SSP126, SSP370, SSP585 (future periods)}
+scenario: HIST (historical periods) or SSP126, SSP370, SSP585 (future periods).
+For future periods, the historical file (HP0120) of the same variable is
+downloaded as well (land mask).}
 }
 \description{
 Download GAEZ version 5 data (20-year averages, ~10 km)
